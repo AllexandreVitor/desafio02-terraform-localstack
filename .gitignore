@@ -1,0 +1,15 @@
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+
+# Arquivos de variáveis do Terraform
+*.tfvars
+*.tfvars.json
+
+# Arquivos sensíveis
+*.pem
+*.key
+.env
+.env.*
