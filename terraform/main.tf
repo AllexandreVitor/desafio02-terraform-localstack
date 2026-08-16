@@ -62,3 +62,11 @@ resource "aws_s3_bucket_policy" "frontend_policy" {
     aws_s3_bucket_public_access_block.frontend_public_access
   ]
 }
+
+resource "aws_s3_bucket_website_configuration" "frontend_website" {
+  bucket = aws_s3_bucket.frontend_bucket.id
+
+  index_document {
+    suffix = "index.html"
+  }
+}
