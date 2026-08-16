@@ -79,3 +79,11 @@ resource "aws_s3_object" "index_html" {
   etag         = filemd5("../index.html")
 }
 
+resource "aws_s3_object" "style_css" {
+  bucket       = aws_s3_bucket.frontend_bucket.id
+  key          = "style.css"
+  source       = "../style.css"
+  content_type = "text/css"
+  etag         = filemd5("../style.css")
+}
+
