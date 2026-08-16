@@ -21,3 +21,7 @@ provider "aws" {
     s3 = "http://s3.localhost.localstack.cloud:4566"
   }
 }
+
+resource "aws_s3_bucket" "frontend_bucket" {
+  bucket = "desafio-02"
+}
