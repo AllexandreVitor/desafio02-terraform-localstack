@@ -34,3 +34,22 @@ resource "aws_s3_bucket_public_access_block" "frontend_public_access" {
   ignore_public_acls      = false
   restrict_public_buckets = false
 }
+
+data "aws_iam_policy_document" "frontend_policy" {
+  statement {
+    effect = "Allow"
+
+    principals {
+      type        = "*"
+      identifiers = ["*"]
+    }
+
+    actions = [
+      "s3:GetObject"
+    ]
+
+    resources = [
+      "${aws_s3_bucket.frontend_bucket.arn}/*"
+    ]
+  }
+}
