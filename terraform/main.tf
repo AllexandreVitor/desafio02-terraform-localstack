@@ -87,3 +87,7 @@ resource "aws_s3_object" "style_css" {
   etag         = filemd5("../style.css")
 }
 
+output "website_url" {
+  description = "URL do website estático no LocalStack"
+  value       = "http://${aws_s3_bucket.frontend_bucket.id}.s3-website.localhost.localstack.cloud:4566"
+}
